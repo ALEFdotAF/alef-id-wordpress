@@ -1,0 +1,149 @@
+# Copyright (c) 2026 ALEF contributors
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: ALEF ID Login 0.1.0\n"
+"Report-Msgid-Bugs-To: https://alef.af/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: ALEF contributors\n"
+"X-Domain: alef-id-login\n"
+
+#: alef-id-login.php
+msgid "ALEF ID Login is inactive because its Composer dependencies are missing. Install the release ZIP or run Composer before activation."
+msgstr ""
+
+#: src/WordPress/Admin.php
+msgid "ALEF ID Login"
+msgstr ""
+
+msgid "You need the manage_options capability to manage ALEF ID Login."
+msgstr ""
+
+msgid "Issuer URL"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Exact redirect URI"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "Leave blank to keep the existing encrypted secret. Requires ALEF_ID_LOGIN_ENCRYPTION_KEY in wp-config.php or the server environment."
+msgstr ""
+
+msgid "Requested scopes"
+msgstr ""
+
+msgid "Automatic registration"
+msgstr ""
+
+msgid "Create a new WordPress account only for a new issuer/subject with a verified, unused email."
+msgstr ""
+
+msgid "Registration role"
+msgstr ""
+
+msgid "Administrator is never accepted for automatic registration."
+msgstr ""
+
+msgid "Profile synchronization"
+msgstr ""
+
+msgid "Synchronize only claims approved by the granted profile and email scopes."
+msgstr ""
+
+msgid "Provider logout"
+msgstr ""
+
+msgid "Use RP-initiated logout with a one-time state and the exact local post-logout callback."
+msgstr ""
+
+msgid "Optional login redirect"
+msgstr ""
+
+msgid "WordPress login form"
+msgstr ""
+
+msgid "Show Continue with ALEF on the standard WordPress login form."
+msgstr ""
+
+msgid "Redacted diagnostics"
+msgstr ""
+
+msgid "Store only the latest 20 event names and timestamps. Never store codes, tokens, secrets, email addresses, or IP addresses."
+msgstr ""
+
+msgid "Save ALEF ID settings"
+msgstr ""
+
+msgid "Redacted status"
+msgstr ""
+
+msgid "Recent redacted events"
+msgstr ""
+
+msgid "Clear diagnostics"
+msgstr ""
+
+msgid "You need the manage_options capability to clear diagnostics."
+msgstr ""
+
+#: src/WordPress/Authentication.php
+msgid "Sign in and explicitly confirm the ALEF ID account link."
+msgstr ""
+
+msgid "WordPress re-authentication failed. The account was not linked."
+msgstr ""
+
+msgid "ALEF ID authentication could not be completed. Verify account state before retrying."
+msgstr ""
+
+msgid "The ALEF ID logout response is invalid or has expired."
+msgstr ""
+
+msgid "ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings."
+msgstr ""
+
+msgid "ALEF ID sign-in could not be started. Please try again later."
+msgstr ""
+
+msgid "ALEF ID authentication failed"
+msgstr ""
+
+#: src/WordPress/Button.php
+msgid "Continue with ALEF"
+msgstr ""
+
+msgid "Current WordPress password"
+msgstr ""
+
+msgid "I explicitly approve linking my ALEF ID to this WordPress account."
+msgstr ""
+
+msgid "Link ALEF ID"
+msgstr ""
+
+msgid "Log out with ALEF ID"
+msgstr ""
+
+#: src/WordPress/Settings.php
+msgid "The redirect URI must exactly match the callback shown on this screen."
+msgstr ""
+
+msgid "The client secret was not saved. Configure a valid external encryption key first."
+msgstr ""
+
+#: assets/editor.js
+msgid "Button label"
+msgstr ""
+
+msgid "Optional local login redirect"
+msgstr ""
+
+msgid "External URLs are rejected."
+msgstr ""

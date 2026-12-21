@@ -1,0 +1,29 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "alef/id-login",
+    "version": "0.1.0",
+    "title": "Continue with ALEF",
+    "description": "A branded ALEF ID OpenID Connect sign-in button.",
+    "category": "widgets",
+    "icon": "admin-network",
+    "textdomain": "alef-id-login",
+    "attributes": {
+        "label": {
+            "type": "string",
+            "default": "Continue with ALEF"
+        },
+        "redirect": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false,
+        "spacing": {
+            "margin": true
+        }
+    },
+    "editorScript": "file:editor.js",
+    "style": "file:alef-id-login.css"
+}
