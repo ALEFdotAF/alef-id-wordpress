@@ -1,0 +1,201 @@
+# Copyright (c) 2026 ALEF contributors
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: ALEF ID Login 0.1.0\n"
+"Report-Msgid-Bugs-To: https://alef.af/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"X-Domain: alef-id-login\n"
+
+msgid "ALEF ID Login is inactive because its Composer dependencies are missing. Install the release ZIP or run Composer before activation."
+msgstr "ALEF ID 登录未启用，因为缺少 Composer 依赖。请安装发布 ZIP，或在启用前运行 Composer。"
+
+msgid "ALEF ID Login"
+msgstr "ALEF ID 登录"
+
+msgid "You need the manage_options capability to manage ALEF ID Login."
+msgstr "管理 ALEF ID 登录需要 manage_options 权限。"
+
+msgid "Issuer URL"
+msgstr "签发者 URL"
+
+msgid "Client ID"
+msgstr "客户端 ID"
+
+msgid "Exact redirect URI"
+msgstr "精确重定向 URI"
+
+msgid "Client secret"
+msgstr "客户端密钥"
+
+msgid "Leave blank to keep the existing encrypted secret. Requires ALEF_ID_LOGIN_ENCRYPTION_KEY in wp-config.php or the server environment."
+msgstr "留空可保留现有已加密密钥。需要在 wp-config.php 或服务器环境中配置 ALEF_ID_LOGIN_ENCRYPTION_KEY。"
+
+msgid "Requested scopes"
+msgstr "请求的范围"
+
+msgid "Automatic registration"
+msgstr "自动注册"
+
+msgid "Create a new WordPress account only for a new issuer/subject with a verified, unused email."
+msgstr "仅为具有已验证且未使用邮箱的新签发者/主体创建 WordPress 账户。"
+
+msgid "Registration role"
+msgstr "注册角色"
+
+msgid "Administrator is never accepted for automatic registration."
+msgstr "自动注册绝不接受管理员角色。"
+
+msgid "Profile synchronization"
+msgstr "资料同步"
+
+msgid "Synchronize only claims approved by the granted profile and email scopes."
+msgstr "仅同步已授予的 profile 和 email 范围所批准的声明。"
+
+msgid "Provider logout"
+msgstr "提供方退出"
+
+msgid "Use RP-initiated logout with a one-time state and the exact local post-logout callback."
+msgstr "使用由 RP 发起的退出，并带有一次性 state 和精确的本地退出后回调。"
+
+msgid "Optional login redirect"
+msgstr "可选登录后重定向"
+
+msgid "WordPress login form"
+msgstr "WordPress 登录表单"
+
+msgid "Show Continue with ALEF on the standard WordPress login form."
+msgstr "在标准 WordPress 登录表单上显示“继续使用 ALEF”。"
+
+msgid "Redacted diagnostics"
+msgstr "已脱敏诊断"
+
+msgid "Store only the latest 20 event names and timestamps. Never store codes, tokens, secrets, email addresses, or IP addresses."
+msgstr "仅保存最近 20 条事件名称和时间戳。绝不保存代码、令牌、密钥、邮箱或 IP 地址。"
+
+msgid "Save ALEF ID settings"
+msgstr "保存 ALEF ID 设置"
+
+msgid "Redacted status"
+msgstr "已脱敏状态"
+
+msgid "Recent redacted events"
+msgstr "最近的已脱敏事件"
+
+msgid "Clear diagnostics"
+msgstr "清除诊断"
+
+msgid "You need the manage_options capability to clear diagnostics."
+msgstr "清除诊断需要 manage_options 权限。"
+
+msgid "Sign in and explicitly confirm the ALEF ID account link."
+msgstr "请登录并明确确认 ALEF ID 账户关联。"
+
+msgid "WordPress re-authentication failed. The account was not linked."
+msgstr "WordPress 重新验证失败。账户未被关联。"
+
+msgid "ALEF ID authentication could not be completed. Verify account state before retrying."
+msgstr "无法完成 ALEF ID 验证。请先确认账户状态再重试。"
+
+msgid "The ALEF ID logout response is invalid or has expired."
+msgstr "ALEF ID 退出响应无效或已过期。"
+
+msgid "ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings."
+msgstr "ALEF ID 登录不可用。请检查外部加密密钥和插件设置。"
+
+msgid "ALEF ID sign-in could not be started. Please try again later."
+msgstr "无法开始 ALEF ID 登录。请稍后重试。"
+
+msgid "ALEF ID authentication failed"
+msgstr "ALEF ID 验证失败"
+
+msgid "Continue with ALEF"
+msgstr "继续使用 ALEF"
+
+msgid "Current WordPress password"
+msgstr "当前 WordPress 密码"
+
+msgid "I explicitly approve linking my ALEF ID to this WordPress account."
+msgstr "我明确同意将我的 ALEF ID 关联到此 WordPress 账户。"
+
+msgid "Link ALEF ID"
+msgstr "关联 ALEF ID"
+
+msgid "Log out with ALEF ID"
+msgstr "通过 ALEF ID 退出"
+
+msgid "Continue as %s"
+msgstr "以 %s 继续"
+
+msgid "ALEF ID"
+msgstr "ALEF ID"
+
+msgid "Signed in with ALEF ID"
+msgstr "已通过 ALEF ID 登录"
+
+msgid "ALEF ID profile"
+msgstr "ALEF ID 资料"
+
+msgid "The redirect URI must exactly match the callback shown on this screen."
+msgstr "重定向 URI 必须与此屏幕显示的回调完全一致。"
+
+msgid "The client secret was not saved. Configure a valid external encryption key first."
+msgstr "客户端密钥未保存。请先配置有效的外部加密密钥。"
+
+msgid "The issuer URL must be an HTTPS URL without credentials, query, or fragment."
+msgstr "签发者 URL 必须是不含凭据、查询或片段的 HTTPS 地址。"
+
+msgid "Button label"
+msgstr "按钮文字"
+
+msgid "Optional local login redirect"
+msgstr "可选的本地登录后重定向"
+
+msgid "External URLs are rejected."
+msgstr "外部 URL 会被拒绝。"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Display language"
+msgstr "显示语言"
+
+msgid "Use the site language when it is English, Pashto, Dari, Russian, or Simplified Chinese. Otherwise English is shown. Users can still choose a language."
+msgstr "当站点语言为英语、普什图语、达里语、俄语或简体中文时使用该语言。否则显示英语。用户仍可自行选择语言。"
+
+msgid "Site language or English"
+msgstr "站点语言或英语"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "PHP version"
+msgstr "PHP 版本"
+
+msgid "WordPress version"
+msgstr "WordPress 版本"
+
+msgid "SDK version"
+msgstr "SDK 版本"
+
+msgid "External key configured"
+msgstr "已配置外部密钥"
+
+msgid "Client secret present"
+msgstr "已保存客户端密钥"
+
+msgid "Client secret decryptable"
+msgstr "客户端密钥可解密"
+
+msgid "Redirect URI exact"
+msgstr "重定向 URI 精确匹配"
+
+msgid "HTTPS callback"
+msgstr "HTTPS 回调"
+

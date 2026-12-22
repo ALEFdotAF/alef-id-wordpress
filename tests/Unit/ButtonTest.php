@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Alef\IdLogin\Tests\Unit;
 
+use Alef\IdLogin\Tests\Support\WordPressState;
 use Alef\IdLogin\Tests\TestCase;
 use Alef\IdLogin\WordPress\AccountRepository;
 use Alef\IdLogin\WordPress\Button;
@@ -102,5 +103,31 @@ final class ButtonTest extends TestCase
         self::assertStringContainsString('value="alef_id_login"', $html);
         self::assertStringContainsString('Continue with ALEF', $html);
         self::assertStringNotContainsString('ALEF ID profile', $html);
+    }
+
+    public function testPashtoLoginButtonIsRtlAndTranslated(): void
+    {
+        \Alef\IdLogin\Tests\Support\WordPressState::$locale = 'ps';
+        $settings = new Settings(new SecretStore(fn (): string => $this->encryptionKey()));
+        $html = (new Button($settings))->render();
+
+        self::assertStringContainsString('dir="rtl"', $html);
+        self::assertStringContainsString('lang="ps"', $html);
+        self::assertStringContainsString('د ALEF سره دوام ورکړئ', $html);
+        self::assertStringContainsString('alef_lang=ps', $html);
+        self::assertStringContainsString('简体中文', $html);
+    }
+
+    public function testUtf8InitialsAreNotSplitMidCharacter(): void
+    {
+        $settings = new Settings(new SecretStore(fn (): string => $this->encryptionKey()));
+        WordPressState::addUser(['ID' => 9, 'display_name' => 'علی احمد']);
+        WordPressState::$currentUserId = 9;
+        WordPressState::$userMeta[9][AccountRepository::SUBJECT_META] = ['subject-utf8'];
+
+        $html = (new Button($settings))->render();
+
+        self::assertStringContainsString('>عا</span>', $html);
+        self::assertTrue(mb_check_encoding($html, 'UTF-8'));
     }
 }

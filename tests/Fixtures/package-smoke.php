@@ -32,11 +32,16 @@ if (!is_callable($boot)) {
     throw new RuntimeException('Plugin boot hook was not registered.');
 }
 $boot();
-$initialize = WordPressState::$actions['init'][0] ?? null;
-if (!is_callable($initialize)) {
+$initializers = WordPressState::$actions['init'] ?? [];
+if ($initializers === []) {
     throw new RuntimeException('Plugin init hook was not registered.');
 }
-$initialize();
+foreach ($initializers as $initialize) {
+    if (!is_callable($initialize)) {
+        throw new RuntimeException('Plugin init hook was not registered.');
+    }
+    $initialize();
+}
 if (!isset(WordPressState::$shortcodes['alef_id_login'], WordPressState::$shortcodes['alef_id_link'], WordPressState::$shortcodes['alef_id_logout'])) {
     throw new RuntimeException('Plugin shortcodes were not registered.');
 }

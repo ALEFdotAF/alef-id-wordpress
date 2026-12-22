@@ -4,6 +4,21 @@ All notable changes to ALEF ID Login are documented here. The project follows Se
 
 ## Unreleased
 
+### Added
+
+- Five display languages: English, Pashto, Dari, Russian, and Simplified Chinese. The site language is used when it is one of those five; otherwise English is shown. Site owners and users can choose the display language. Pashto and Dari use RTL layout.
+
+### Fixed
+
+- WordPress HTTP requests now send flattened header strings, so discovery, token, JWKS, and UserInfo calls include the real `Accept`, `Authorization`, and `Content-Type` values.
+- Provider HTTP requests are limited to HTTPS URLs and WordPress unsafe-URL rejection.
+- Issuer settings must be HTTPS URLs without credentials, query strings, or fragments.
+- Starting a new ALEF ID flow now invalidates the previous browser-bound transaction, and expired transactions are deleted.
+- Rate-limit records are stored in one bounded option and expired windows are removed.
+- Login identity uses the validated ID token subject rather than a merged UserInfo subject.
+- User-facing profile strings, diagnostics labels, and UTF-8 initials are translated and encoding-safe.
+- Release builds now strip SDK development files from the packaged `alef/alef-id-php` dependency, including Packagist installs.
+
 ### Changed
 
 - Login buttons and links render the new inline ALEF logo mark; profile and button styles follow the ALEF brand guide.

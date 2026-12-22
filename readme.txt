@@ -17,6 +17,8 @@ Includes a Continue with ALEF shortcode and Gutenberg block, configurable automa
 
 No email-only account merging is performed. Tokens and authorization codes are never logged or persisted by the plugin.
 
+The plugin displays English, Pashto, Dari, Russian, or Simplified Chinese. It uses the site language when that language is supported, otherwise English. Site owners and users can choose the display language. Pashto and Dari are right-to-left.
+
 Live integration is NOT RUN. Local tests do not establish live interoperability.
 
 == Installation ==

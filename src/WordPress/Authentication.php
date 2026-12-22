@@ -39,13 +39,13 @@ final class Authentication
         $confirmation = $_POST['alef_id_confirm_link'] ?? '';
         $password = $_POST['alef_id_current_password'] ?? '';
         if ($user->ID < 1 || $confirmation !== '1' || !is_string($password) || $password === '') {
-            $this->fail(__('Sign in and explicitly confirm the ALEF ID account link.', 'alef-id-login'));
+            $this->fail(Language::translate('Sign in and explicitly confirm the ALEF ID account link.'));
         }
 
         $proof = wp_authenticate($user->user_login, $password);
         unset($password, $_POST['alef_id_current_password']);
         if ($proof instanceof \WP_Error || $proof->ID !== $user->ID) {
-            $this->fail(__('WordPress re-authentication failed. The account was not linked.', 'alef-id-login'));
+            $this->fail(Language::translate('WordPress re-authentication failed. The account was not linked.'));
         }
 
         $this->start('link', ['mode' => 'link', 'link_user_id' => $user->ID, 'redirect_to' => home_url('/')]);
@@ -67,8 +67,9 @@ final class Authentication
             $tokens = $gateway->handleCallback($parameters);
             $context = $store->context();
             $settings = $this->settings->all();
-            $claims = $settings['sync_profile'] ? $gateway->userInfo($tokens) : $tokens->claims();
-            $subject = $claims['sub'] ?? null;
+            $idClaims = $tokens->claims();
+            $claims = $settings['sync_profile'] ? $gateway->userInfo($tokens) : $idClaims;
+            $subject = $idClaims['sub'] ?? null;
             if (!is_string($subject) || $subject === '' || strlen($subject) > 255) {
                 throw new RuntimeException('The provider response has no valid subject.');
             }
@@ -87,7 +88,7 @@ final class Authentication
             }
         } catch (AlefIdException|DomainException|RuntimeException) {
             $this->diagnostics->record('callback_rejected');
-            $this->fail(__('ALEF ID authentication could not be completed. Verify account state before retrying.', 'alef-id-login'));
+            $this->fail(Language::translate('ALEF ID authentication could not be completed. Verify account state before retrying.'));
         }
 
         $redirect = wp_validate_redirect($redirect, home_url('/'));
@@ -134,7 +135,7 @@ final class Authentication
         $state = $_GET['state'] ?? '';
         $store = new StateStore();
         if (!is_string($state) || $store->consume($state) === null || ($store->context()['mode'] ?? '') !== 'logout') {
-            $this->fail(__('The ALEF ID logout response is invalid or has expired.', 'alef-id-login'));
+            $this->fail(Language::translate('The ALEF ID logout response is invalid or has expired.'));
         }
         wp_safe_redirect(home_url('/'), 302, 'ALEF ID Login');
         exit;
@@ -144,7 +145,7 @@ final class Authentication
     {
         if (!$this->settings->isConfigured()) {
             $this->diagnostics->record('configuration_error');
-            $this->fail(__('ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings.', 'alef-id-login'));
+            $this->fail(Language::translate('ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings.'));
         }
 
         try {
@@ -156,7 +157,7 @@ final class Authentication
             $this->diagnostics->record('login_started');
         } catch (AlefIdException|RuntimeException) {
             $this->diagnostics->record('provider_error');
-            $this->fail(__('ALEF ID sign-in could not be started. Please try again later.', 'alef-id-login'));
+            $this->fail(Language::translate('ALEF ID sign-in could not be started. Please try again later.'));
         }
 
         wp_redirect($request->authorizationUrl, 302, 'ALEF ID Login');
@@ -208,7 +209,7 @@ final class Authentication
 
     private function fail(string $message): never
     {
-        wp_die(esc_html($message), esc_html__('ALEF ID authentication failed', 'alef-id-login'), ['response' => 403]);
+        wp_die(esc_html($message), esc_html(Language::translate('ALEF ID authentication failed')), ['response' => 403]);
         throw new RuntimeException('Unreachable.');
     }
 }

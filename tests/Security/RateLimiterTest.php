@@ -25,7 +25,22 @@ final class RateLimiterTest extends TestCase
         } catch (RuntimeException) {
         }
         self::assertStringNotContainsString('192.0.2.44', serialize(WordPressState::$options));
-        self::assertTrue(in_array(false, WordPressState::$optionAutoload, true));
+        self::assertFalse(WordPressState::$optionAutoload[RateLimiter::OPTION]);
+        unset($_SERVER['REMOTE_ADDR']);
+    }
+
+    public function testExpiredRateLimitEntriesAreRemoved(): void
+    {
+        $_SERVER['REMOTE_ADDR'] = '192.0.2.44';
+        update_option(RateLimiter::OPTION, [
+            'stale' => ['count' => 10, 'expires' => time() - 10],
+        ], false);
+
+        (new RateLimiter())->assertAllowed('login');
+
+        $records = WordPressState::$options[RateLimiter::OPTION];
+        self::assertArrayNotHasKey('stale', $records);
+        self::assertCount(1, $records);
         unset($_SERVER['REMOTE_ADDR']);
     }
 }

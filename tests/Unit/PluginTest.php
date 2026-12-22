@@ -27,7 +27,9 @@ final class PluginTest extends TestCase
         $plugin->register();
         self::assertSame([], WordPressState::$blocks);
         self::assertArrayHasKey('init', WordPressState::$actions);
-        (WordPressState::$actions['init'][0])();
+        foreach (WordPressState::$actions['init'] as $callback) {
+            $callback();
+        }
 
         self::assertArrayHasKey('alef_id_login', WordPressState::$shortcodes);
         self::assertArrayHasKey('alef_id_link', WordPressState::$shortcodes);

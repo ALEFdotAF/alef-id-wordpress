@@ -146,7 +146,16 @@ add_filter('alef_id_login_scopes', fn (array $scopes): array => array_values(arr
 
 The SDK validates filtered scopes and still controls all security-sensitive authorization parameters. Override styles using `.alef-id-login-button` and `.alef-id-login-mark`.
 
-The text domain is `alef-id-login`; `languages/alef-id-login.pot` is included. Place generated `alef-id-login-LOCALE.mo` files in the plugin’s `languages` directory or use WordPress language-pack tooling.
+The plugin ships five display languages: English (`en`), Pashto (`ps`), Dari (`da`), Russian (`ru`), and Simplified Chinese (`zh-CN`). Pashto and Dari render right-to-left.
+
+Language selection order:
+
+1. An explicit user choice from the language links on the login element, stored in a secure cookie and, for signed-in users, user metadata.
+2. The site owner’s **Display language** setting, unless it is left on automatic.
+3. The WordPress site language, when it maps to one of the five supported languages.
+4. English, when the site language is anything else.
+
+The text domain is `alef-id-login`. Catalogs live in `languages/`, including `alef-id-login.pot` and compiled translations for the five supported languages.
 
 ## Tests, build, and package verification
 

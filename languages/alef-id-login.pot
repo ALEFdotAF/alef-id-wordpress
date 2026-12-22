@@ -10,11 +10,9 @@ msgstr ""
 "Language-Team: ALEF contributors\n"
 "X-Domain: alef-id-login\n"
 
-#: alef-id-login.php
 msgid "ALEF ID Login is inactive because its Composer dependencies are missing. Install the release ZIP or run Composer before activation."
 msgstr ""
 
-#: src/WordPress/Admin.php
 msgid "ALEF ID Login"
 msgstr ""
 
@@ -93,7 +91,6 @@ msgstr ""
 msgid "You need the manage_options capability to clear diagnostics."
 msgstr ""
 
-#: src/WordPress/Authentication.php
 msgid "Sign in and explicitly confirm the ALEF ID account link."
 msgstr ""
 
@@ -115,7 +112,6 @@ msgstr ""
 msgid "ALEF ID authentication failed"
 msgstr ""
 
-#: src/WordPress/Button.php
 msgid "Continue with ALEF"
 msgstr ""
 
@@ -131,14 +127,27 @@ msgstr ""
 msgid "Log out with ALEF ID"
 msgstr ""
 
-#: src/WordPress/Settings.php
+msgid "Continue as %s"
+msgstr ""
+
+msgid "ALEF ID"
+msgstr ""
+
+msgid "Signed in with ALEF ID"
+msgstr ""
+
+msgid "ALEF ID profile"
+msgstr ""
+
 msgid "The redirect URI must exactly match the callback shown on this screen."
 msgstr ""
 
 msgid "The client secret was not saved. Configure a valid external encryption key first."
 msgstr ""
 
-#: assets/editor.js
+msgid "The issuer URL must be an HTTPS URL without credentials, query, or fragment."
+msgstr ""
+
 msgid "Button label"
 msgstr ""
 
@@ -147,3 +156,46 @@ msgstr ""
 
 msgid "External URLs are rejected."
 msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Display language"
+msgstr ""
+
+msgid "Use the site language when it is English, Pashto, Dari, Russian, or Simplified Chinese. Otherwise English is shown. Users can still choose a language."
+msgstr ""
+
+msgid "Site language or English"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "PHP version"
+msgstr ""
+
+msgid "WordPress version"
+msgstr ""
+
+msgid "SDK version"
+msgstr ""
+
+msgid "External key configured"
+msgstr ""
+
+msgid "Client secret present"
+msgstr ""
+
+msgid "Client secret decryptable"
+msgstr ""
+
+msgid "Redirect URI exact"
+msgstr ""
+
+msgid "HTTPS callback"
+msgstr ""
+

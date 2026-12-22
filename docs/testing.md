@@ -32,6 +32,12 @@ The expanded local suite, including admin, bootstrap, logout, and transport regr
 OK (44 tests, 129 assertions)
 ```
 
+After the security and language fixes:
+
+```text
+OK (59 tests, 188 assertions)
+```
+
 Final command results and any later totals are reported in the delivery handoff.
 
 ## Guarantees
@@ -39,14 +45,15 @@ Final command results and any later totals are reported in the delivery handoff.
 | Area | Executable coverage | Type |
 | --- | --- | --- |
 | Secret encryption, authentication tag tampering, wrong/missing/malformed keys | `tests/Security/SecretStoreTest.php` | unit/security |
-| One-time state, browser binding, atomic-delete race rejection, invalid state | `tests/Security/StateStoreTest.php` | security |
+| One-time state, browser binding, rotation of a previous flow, expired-state deletion, atomic-delete race rejection, invalid state | `tests/Security/StateStoreTest.php` | security |
 | Non-autoloaded defaults, capability checks, exact callback, encrypted settings, scopes | `tests/Unit/SettingsTest.php` | unit/security |
 | Issuer+subject mapping, no duplicate links, verified/unused registration email, approved-scope sync | `tests/Unit/AccountRepositoryTest.php` | unit/security |
 | PKCE flow orchestration, fresh-password linking, no email merge, registration control, token non-persistence | `tests/Security/AuthenticationTest.php` | security |
 | Escaped branded forms, explicit confirmation, login-form nesting prevention | `tests/Unit/ButtonTest.php` | unit |
 | Capability-protected/redacted admin page | `tests/Security/AdminTest.php` | security |
 | Opt-in bounded event-only diagnostics | `tests/Security/DiagnosticsTest.php` | security |
-| Bounded WordPress HTTP, no redirects, TLS verification, sanitized errors | `tests/Unit/WordPressHttpClientTest.php` | unit/security |
+| Bounded WordPress HTTP, flattened PSR-7 headers, HTTPS-only provider URLs, no redirects, TLS verification, sanitized errors | `tests/Unit/WordPressHttpClientTest.php` | unit/security |
+| Five-language resolution, owner/user choice, English fallback, RTL Pashto rendering | `tests/Unit/LanguageTest.php`, `tests/Unit/ButtonTest.php` | unit |
 | SDK client fails closed when decryption fails | `tests/Unit/ClientFactoryTest.php` | security |
 | Shortcode/block and real entry-point registration | `tests/Unit/PluginTest.php`, `tests/Unit/BootstrapTest.php` | unit |
 | Clean installable release | `bin/verify-package.php` | package |

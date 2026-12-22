@@ -18,7 +18,9 @@ final class BootstrapTest extends TestCase
         require dirname(__DIR__, 2) . '/alef-id-login.php';
         self::assertArrayHasKey('plugins_loaded', WordPressState::$actions);
         (WordPressState::$actions['plugins_loaded'][0])();
-        (WordPressState::$actions['init'][0])();
+        foreach (WordPressState::$actions['init'] as $callback) {
+            $callback();
+        }
 
         self::assertArrayHasKey('alef_id_login', WordPressState::$shortcodes);
         self::assertArrayHasKey('alef-id-login', WordPressState::$styles);

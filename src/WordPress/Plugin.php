@@ -15,7 +15,9 @@ final class Plugin
 
     public function register(): void
     {
+        add_action('init', Language::captureChoice(...), 0);
         add_action('init', $this->registerContent(...));
+        add_filter('plugin_locale', Language::pluginLocale(...), 10, 2);
         add_action('login_enqueue_scripts', $this->enqueueLoginStyle(...));
         add_action('admin_post_nopriv_alef_id_login', $this->authentication->login(...));
         add_action('admin_post_alef_id_login', $this->authentication->login(...));
@@ -42,6 +44,9 @@ final class Plugin
         register_block_type(dirname(__DIR__, 2) . '/assets/block.json', [
             'render_callback' => fn (array $attributes): string => $this->button->render($attributes),
         ]);
+        if (function_exists('wp_set_script_translations')) {
+            wp_set_script_translations('alef-id-login-editor', 'alef-id-login', dirname(__DIR__, 2) . '/languages');
+        }
     }
 
     public function enqueueLoginStyle(): void
