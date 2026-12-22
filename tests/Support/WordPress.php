@@ -25,6 +25,7 @@ namespace Alef\IdLogin\Tests\Support {
         public static int $nextUserId = 10;
         public static array $remoteResponses = [];
         public static array $remoteRequests = [];
+        public static string $locale = 'en_US';
 
         public static function reset(): void
         {
@@ -48,6 +49,7 @@ namespace Alef\IdLogin\Tests\Support {
             self::$nextUserId = 10;
             self::$remoteResponses = [];
             self::$remoteRequests = [];
+            self::$locale = 'en_US';
         }
 
         public static function addUser(array $values): \WP_User
@@ -201,6 +203,21 @@ namespace {
     function home_url(string $path = ''): string
     {
         return 'https://wordpress.example.test' . ($path === '' ? '' : '/' . ltrim($path, '/'));
+    }
+
+    function get_locale(): string
+    {
+        return WordPressState::$locale;
+    }
+
+    function add_query_arg(string $key, string $value): string
+    {
+        return home_url('/') . '?' . rawurlencode($key) . '=' . rawurlencode($value);
+    }
+
+    function wp_set_script_translations(string $handle, string $domain = 'default', string $path = ''): bool
+    {
+        return true;
     }
 
     function plugin_dir_url(string $file): string

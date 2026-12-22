@@ -16,6 +16,19 @@ final class TestWpdb
         return vsprintf($query, $escaped);
     }
 
+    public function get_col(string $query): array
+    {
+        $this->queries[] = $query;
+        if (preg_match("/option_name LIKE '([^']+)'/", $query, $matches) !== 1) {
+            return [];
+        }
+        $pattern = str_replace('%', '', stripslashes($matches[1]));
+        return array_values(array_filter(
+            array_keys(WordPressState::$options),
+            static fn (string $name): bool => str_starts_with($name, $pattern),
+        ));
+    }
+
     public function query(string $query): int
     {
         $this->queries[] = $query;

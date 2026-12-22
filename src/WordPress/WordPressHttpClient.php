@@ -14,14 +14,29 @@ final class WordPressHttpClient implements ClientInterface
 {
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
-        $response = wp_remote_request($request->getUri()->__toString(), [
+        $uri = $request->getUri()->__toString();
+        $parts = parse_url($uri);
+        if (!is_array($parts) || strtolower((string) ($parts['scheme'] ?? '')) !== 'https' || isset($parts['user']) || isset($parts['pass'])) {
+            throw new HttpException('The identity provider request failed.');
+        }
+
+        $headers = [];
+        foreach ($request->getHeaders() as $name => $values) {
+            if (strtolower((string) $name) === 'host') {
+                continue;
+            }
+            $headers[(string) $name] = implode(', ', $values);
+        }
+
+        $response = wp_remote_request($uri, [
             'method' => $request->getMethod(),
-            'headers' => $request->getHeaders(),
+            'headers' => $headers,
             'body' => (string) $request->getBody(),
             'timeout' => 10,
             'connect_timeout' => 5,
             'redirection' => 0,
             'sslverify' => true,
+            'reject_unsafe_urls' => true,
             'blocking' => true,
             'limit_response_size' => 1048576,
         ]);

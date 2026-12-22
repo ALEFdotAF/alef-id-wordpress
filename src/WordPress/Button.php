@@ -20,7 +20,7 @@ final class Button
 
         $label = sanitize_text_field($attributes['label']);
         if ($label === '') {
-            $label = __('Continue with ALEF', 'alef-id-login');
+            $label = Language::translate('Continue with ALEF');
         }
         $label = (string) apply_filters('alef_id_login_button_label', $label);
         $classes = trim('alef-id-login-button ' . sanitize_text_field((string) $attributes['class']));
@@ -29,7 +29,7 @@ final class Button
 
         ob_start();
         ?>
-        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" lang="<?php echo esc_attr(Language::htmlLang()); ?>" dir="<?php echo esc_attr(Language::dir()); ?>">
             <input type="hidden" name="action" value="alef_id_login" />
             <?php wp_nonce_field('alef_id_login', '_alef_id_nonce'); ?>
             <?php if ($redirect !== '') : ?>
@@ -39,6 +39,7 @@ final class Button
                 <span class="alef-id-login-mark" aria-hidden="true"><?php echo $this->markSvg(); ?></span>
                 <span><?php echo esc_html($label); ?></span>
             </button>
+            <?php echo Language::switcher(); ?>
         </form>
         <?php
         return (string) ob_get_clean();
@@ -46,12 +47,13 @@ final class Button
 
     public function renderLoginPage(): string
     {
-        $label = (string) apply_filters('alef_id_login_button_label', __('Continue with ALEF', 'alef-id-login'));
+        $label = (string) apply_filters('alef_id_login_button_label', Language::translate('Continue with ALEF'));
         $url = admin_url('admin-post.php?action=alef_id_login&_alef_id_nonce=' . rawurlencode(wp_create_nonce('alef_id_login')));
         wp_enqueue_style('alef-id-login');
 
-        return '<p class="alef-id-login-form"><a class="alef-id-login-button" href="' . esc_url($url) . '">'
-            . '<span class="alef-id-login-mark" aria-hidden="true">' . $this->markSvg() . '</span><span>' . esc_html($label) . '</span></a></p>';
+        return '<p class="alef-id-login-form" lang="' . esc_attr(Language::htmlLang()) . '" dir="' . esc_attr(Language::dir()) . '"><a class="alef-id-login-button" href="' . esc_url($url) . '">'
+            . '<span class="alef-id-login-mark" aria-hidden="true">' . $this->markSvg() . '</span><span>' . esc_html($label) . '</span></a>'
+            . Language::switcher() . '</p>';
     }
 
     public function renderLink(): string
@@ -63,21 +65,22 @@ final class Button
 
         ob_start();
         ?>
-        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" lang="<?php echo esc_attr(Language::htmlLang()); ?>" dir="<?php echo esc_attr(Language::dir()); ?>">
             <input type="hidden" name="action" value="alef_id_link" />
             <?php wp_nonce_field('alef_id_link', '_alef_id_nonce'); ?>
             <label class="alef-id-login-password">
-                <span><?php echo esc_html__('Current WordPress password', 'alef-id-login'); ?></span>
+                <span><?php echo esc_html(Language::translate('Current WordPress password')); ?></span>
                 <input type="password" name="alef_id_current_password" autocomplete="current-password" required />
             </label>
             <label class="alef-id-login-confirm">
                 <input type="checkbox" name="alef_id_confirm_link" value="1" required />
-                <span><?php echo esc_html__('I explicitly approve linking my ALEF ID to this WordPress account.', 'alef-id-login'); ?></span>
+                <span><?php echo esc_html(Language::translate('I explicitly approve linking my ALEF ID to this WordPress account.')); ?></span>
             </label>
             <button type="submit" class="alef-id-login-button">
                 <span class="alef-id-login-mark" aria-hidden="true"><?php echo $this->markSvg(); ?></span>
-                <span><?php echo esc_html__('Link ALEF ID', 'alef-id-login'); ?></span>
+                <span><?php echo esc_html(Language::translate('Link ALEF ID')); ?></span>
             </button>
+            <?php echo Language::switcher(); ?>
         </form>
         <?php
         return (string) ob_get_clean();
@@ -91,10 +94,11 @@ final class Button
 
         ob_start();
         ?>
-        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <form class="alef-id-login-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" lang="<?php echo esc_attr(Language::htmlLang()); ?>" dir="<?php echo esc_attr(Language::dir()); ?>">
             <input type="hidden" name="action" value="alef_id_logout" />
             <?php wp_nonce_field('alef_id_logout', '_alef_id_nonce'); ?>
-            <button type="submit" class="alef-id-login-button alef-id-login-logout"><?php echo esc_html__('Log out with ALEF ID', 'alef-id-login'); ?></button>
+            <button type="submit" class="alef-id-login-button alef-id-login-logout"><?php echo esc_html(Language::translate('Log out with ALEF ID')); ?></button>
+            <?php echo Language::switcher(); ?>
         </form>
         <?php
         return (string) ob_get_clean();
@@ -131,28 +135,30 @@ final class Button
         $target = wp_validate_redirect($redirect, home_url('/'));
         $label = (string) apply_filters(
             'alef_id_login_continue_label',
-            sprintf(__('Continue as %s', 'alef-id-login'), $name),
+            sprintf(Language::translate('Continue as %s'), $name),
             $name
         );
+        $signedIn = Language::translate('Signed in with ALEF ID');
         $secondary = $profile['email'] !== '' && $profile['email'] !== $name
-            ? $profile['email'] . ' · Signed in with ALEF ID'
-            : 'Signed in with ALEF ID';
+            ? $profile['email'] . ' · ' . $signedIn
+            : $signedIn;
         $initials = $this->initials($name);
 
         ob_start();
         ?>
-        <div class="alef-id-login-profile" role="group" aria-label="ALEF ID profile">
+        <div class="alef-id-login-profile" role="group" aria-label="<?php echo esc_attr(Language::translate('ALEF ID profile')); ?>" lang="<?php echo esc_attr(Language::htmlLang()); ?>" dir="<?php echo esc_attr(Language::dir()); ?>">
             <span class="alef-id-login-profile-identity">
                 <span class="alef-id-login-profile-avatar" aria-hidden="true"><?php echo esc_html($initials); ?></span>
                 <span class="alef-id-login-profile-details">
                     <span class="alef-id-login-profile-name-row">
                         <strong class="alef-id-login-profile-name"><?php echo esc_html($name); ?></strong>
-                        <span class="alef-id-login-profile-badge"><span class="alef-id-login-profile-badge-mark" aria-hidden="true"><?php echo $this->markSvg(); ?></span><?php echo esc_html__('ALEF ID', 'alef-id-login'); ?></span>
+                        <span class="alef-id-login-profile-badge"><span class="alef-id-login-profile-badge-mark" aria-hidden="true"><?php echo $this->markSvg(); ?></span><?php echo esc_html(Language::translate('ALEF ID')); ?></span>
                     </span>
                     <span class="alef-id-login-profile-meta"><?php echo esc_html($secondary); ?></span>
                 </span>
             </span>
             <a class="alef-id-login-button alef-id-login-continue" href="<?php echo esc_url($target); ?>"><?php echo esc_html($label); ?></a>
+            <?php echo Language::switcher(); ?>
         </div>
         <?php
         return (string) ob_get_clean();
@@ -166,10 +172,20 @@ final class Button
             return 'A';
         }
         if (count($parts) === 1) {
-            return strtoupper(substr($parts[0], 0, 2));
+            return $this->upper($this->slice($parts[0], 2));
         }
 
-        return strtoupper(substr($parts[0], 0, 1) . substr($parts[count($parts) - 1], 0, 1));
+        return $this->upper($this->slice($parts[0], 1) . $this->slice($parts[count($parts) - 1], 1));
+    }
+
+    private function slice(string $value, int $length): string
+    {
+        return function_exists('mb_substr') ? mb_substr($value, 0, $length) : substr($value, 0, $length);
+    }
+
+    private function upper(string $value): string
+    {
+        return function_exists('mb_strtoupper') ? mb_strtoupper($value) : strtoupper($value);
     }
 
     private function markSvg(): string

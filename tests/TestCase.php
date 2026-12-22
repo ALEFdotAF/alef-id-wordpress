@@ -16,9 +16,10 @@ abstract class TestCase extends PHPUnitTestCase
     {
         parent::setUp();
         WordPressState::reset();
+        \Alef\IdLogin\WordPress\Language::reset();
         $this->wpdb = new TestWpdb();
         $GLOBALS['wpdb'] = $this->wpdb;
-        unset($_COOKIE['alef_id_login_transaction']);
+        unset($_COOKIE['alef_id_login_transaction'], $_COOKIE['alef_id_login_lang'], $_GET['alef_lang'], $_POST['alef_lang']);
     }
 
     protected function tearDown(): void

@@ -1,0 +1,201 @@
+# Copyright (c) 2026 ALEF contributors
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: ALEF ID Login 0.1.0\n"
+"Report-Msgid-Bugs-To: https://alef.af/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: da\n"
+"X-Domain: alef-id-login\n"
+
+msgid "ALEF ID Login is inactive because its Composer dependencies are missing. Install the release ZIP or run Composer before activation."
+msgstr "ورود ALEF ID غیرفعال است زیرا وابستگی‌های Composer موجود نیست. فایل ZIP انتشار را نصب کنید یا پیش از فعال‌سازی Composer را اجرا کنید."
+
+msgid "ALEF ID Login"
+msgstr "ورود ALEF ID"
+
+msgid "You need the manage_options capability to manage ALEF ID Login."
+msgstr "برای مدیریت ورود ALEF ID به صلاحیت manage_options نیاز دارید."
+
+msgid "Issuer URL"
+msgstr "نشانی صادرکننده"
+
+msgid "Client ID"
+msgstr "شناسه کلاینت"
+
+msgid "Exact redirect URI"
+msgstr "نشانی بازگشت دقیق"
+
+msgid "Client secret"
+msgstr "رمز کلاینت"
+
+msgid "Leave blank to keep the existing encrypted secret. Requires ALEF_ID_LOGIN_ENCRYPTION_KEY in wp-config.php or the server environment."
+msgstr "برای نگه داشتن رمز رمزنگاری‌شده فعلی خالی بگذارید. به ALEF_ID_LOGIN_ENCRYPTION_KEY در wp-config.php یا محیط سرور نیاز است."
+
+msgid "Requested scopes"
+msgstr "محدوده‌های درخواستی"
+
+msgid "Automatic registration"
+msgstr "ثبت‌نام خودکار"
+
+msgid "Create a new WordPress account only for a new issuer/subject with a verified, unused email."
+msgstr "حساب وردپرس جدید فقط برای صادرکننده/موضوع جدید با ایمیل تأییدشده و استفاده‌نشده ساخته شود."
+
+msgid "Registration role"
+msgstr "نقش ثبت‌نام"
+
+msgid "Administrator is never accepted for automatic registration."
+msgstr "نقش مدیر هرگز برای ثبت‌نام خودکار پذیرفته نمی‌شود."
+
+msgid "Profile synchronization"
+msgstr "همگام‌سازی نمایه"
+
+msgid "Synchronize only claims approved by the granted profile and email scopes."
+msgstr "فقط ادعاهایی همگام شوند که با محدوده‌های نمایه و ایمیل اعطاشده تأیید شده‌اند."
+
+msgid "Provider logout"
+msgstr "خروج از ارائه‌دهنده"
+
+msgid "Use RP-initiated logout with a one-time state and the exact local post-logout callback."
+msgstr "از خروج آغازشده توسط RP با state یک‌بارمصرف و بازگشت دقیق محلی پس از خروج استفاده کنید."
+
+msgid "Optional login redirect"
+msgstr "بازگشت اختیاری پس از ورود"
+
+msgid "WordPress login form"
+msgstr "فرم ورود وردپرس"
+
+msgid "Show Continue with ALEF on the standard WordPress login form."
+msgstr "«ادامه با ALEF» را در فرم استاندارد ورود وردپرس نشان بده."
+
+msgid "Redacted diagnostics"
+msgstr "تشخیص‌های سانسورشده"
+
+msgid "Store only the latest 20 event names and timestamps. Never store codes, tokens, secrets, email addresses, or IP addresses."
+msgstr "فقط ۲۰ نام رویداد و زمان اخیر ذخیره شود. کد، توکن، رمز، ایمیل یا نشانی IP هرگز ذخیره نشود."
+
+msgid "Save ALEF ID settings"
+msgstr "ذخیره تنظیمات ALEF ID"
+
+msgid "Redacted status"
+msgstr "وضعیت سانسورشده"
+
+msgid "Recent redacted events"
+msgstr "رویدادهای سانسورشده اخیر"
+
+msgid "Clear diagnostics"
+msgstr "پاک کردن تشخیص‌ها"
+
+msgid "You need the manage_options capability to clear diagnostics."
+msgstr "برای پاک کردن تشخیص‌ها به صلاحیت manage_options نیاز دارید."
+
+msgid "Sign in and explicitly confirm the ALEF ID account link."
+msgstr "وارد شوید و پیوند حساب ALEF ID را صریحاً تأیید کنید."
+
+msgid "WordPress re-authentication failed. The account was not linked."
+msgstr "تأیید دوباره وردپرس ناموفق بود. حساب پیوند نشد."
+
+msgid "ALEF ID authentication could not be completed. Verify account state before retrying."
+msgstr "احراز هویت ALEF ID کامل نشد. پیش از تلاش دوباره وضعیت حساب را بررسی کنید."
+
+msgid "The ALEF ID logout response is invalid or has expired."
+msgstr "پاسخ خروج ALEF ID نامعتبر است یا منقضی شده است."
+
+msgid "ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings."
+msgstr "ورود ALEF ID در دسترس نیست. کلید رمزنگاری خارجی و تنظیمات افزونه را بررسی کنید."
+
+msgid "ALEF ID sign-in could not be started. Please try again later."
+msgstr "ورود ALEF ID آغاز نشد. لطفاً بعداً دوباره تلاش کنید."
+
+msgid "ALEF ID authentication failed"
+msgstr "احراز هویت ALEF ID ناموفق بود"
+
+msgid "Continue with ALEF"
+msgstr "ادامه با ALEF"
+
+msgid "Current WordPress password"
+msgstr "رمز فعلی وردپرس"
+
+msgid "I explicitly approve linking my ALEF ID to this WordPress account."
+msgstr "پیوند ALEF ID خود را به این حساب وردپرس صریحاً تأیید می‌کنم."
+
+msgid "Link ALEF ID"
+msgstr "پیوند ALEF ID"
+
+msgid "Log out with ALEF ID"
+msgstr "خروج با ALEF ID"
+
+msgid "Continue as %s"
+msgstr "ادامه به‌عنوان %s"
+
+msgid "ALEF ID"
+msgstr "ALEF ID"
+
+msgid "Signed in with ALEF ID"
+msgstr "با ALEF ID وارد شده‌اید"
+
+msgid "ALEF ID profile"
+msgstr "نمایه ALEF ID"
+
+msgid "The redirect URI must exactly match the callback shown on this screen."
+msgstr "نشانی بازگشت باید دقیقاً با بازگشت نشان‌داده‌شده در این صفحه یکسان باشد."
+
+msgid "The client secret was not saved. Configure a valid external encryption key first."
+msgstr "رمز کلاینت ذخیره نشد. ابتدا یک کلید رمزنگاری خارجی معتبر تنظیم کنید."
+
+msgid "The issuer URL must be an HTTPS URL without credentials, query, or fragment."
+msgstr "نشانی صادرکننده باید HTTPS باشد و اعتبارنامه، پرس‌وجو یا قطعه نداشته باشد."
+
+msgid "Button label"
+msgstr "برچسب دکمه"
+
+msgid "Optional local login redirect"
+msgstr "بازگشت محلی اختیاری پس از ورود"
+
+msgid "External URLs are rejected."
+msgstr "نشانی‌های خارجی رد می‌شوند."
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "No"
+msgstr "نخیر"
+
+msgid "Display language"
+msgstr "زبان نمایش"
+
+msgid "Use the site language when it is English, Pashto, Dari, Russian, or Simplified Chinese. Otherwise English is shown. Users can still choose a language."
+msgstr "اگر زبان سایت انگلیسی، پشتو، دری، روسی یا چینی ساده‌شده باشد همان استفاده شود. در غیر این صورت انگلیسی نشان داده می‌شود. کاربر هنوز می‌تواند زبان را انتخاب کند."
+
+msgid "Site language or English"
+msgstr "زبان سایت یا انگلیسی"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "PHP version"
+msgstr "نسخه PHP"
+
+msgid "WordPress version"
+msgstr "نسخه وردپرس"
+
+msgid "SDK version"
+msgstr "نسخه SDK"
+
+msgid "External key configured"
+msgstr "کلید خارجی تنظیم شده"
+
+msgid "Client secret present"
+msgstr "رمز کلاینت موجود است"
+
+msgid "Client secret decryptable"
+msgstr "رمز کلاینت قابل رمزگشایی است"
+
+msgid "Redirect URI exact"
+msgstr "نشانی بازگشت دقیق است"
+
+msgid "HTTPS callback"
+msgstr "بازگشت HTTPS"
+

@@ -74,4 +74,30 @@ final class SettingsTest extends TestCase
 
         self::assertSame(['openid', 'profile', 'email'], $result['scopes']);
     }
+
+    public function testIssuerMustBeHttpsWithoutQueryOrCredentials(): void
+    {
+        $settings = new Settings(new SecretStore(fn (): string => $this->encryptionKey()));
+        $settings->install();
+        $input = $settings->all();
+        $input['issuer'] = 'http://id.example.test';
+
+        $result = $settings->sanitize($input);
+
+        self::assertSame('', $result['issuer']);
+        self::assertNotSame([], WordPressState::$settingsErrors);
+        self::assertFalse($settings->isHttpsIssuer('https://user:pass@id.example.test'));
+        self::assertFalse($settings->isHttpsIssuer('https://id.example.test/?x=1'));
+        self::assertTrue($settings->isHttpsIssuer('https://id.example.test'));
+    }
+
+    public function testDisplayLanguageAcceptsSupportedCodesAndFallsBackToAuto(): void
+    {
+        $settings = new Settings(new SecretStore(fn (): string => $this->encryptionKey()));
+        $settings->install();
+
+        self::assertSame('ps', $settings->sanitize(['display_language' => 'ps'])['display_language']);
+        self::assertSame('zh-CN', $settings->sanitize(['display_language' => 'zh_CN'])['display_language']);
+        self::assertSame('auto', $settings->sanitize(['display_language' => 'de_DE'])['display_language']);
+    }
 }

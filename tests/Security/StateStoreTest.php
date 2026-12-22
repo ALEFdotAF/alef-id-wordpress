@@ -41,7 +41,7 @@ final class StateStoreTest extends TestCase
         self::assertNull($store->consume($transaction->state));
         self::assertCount(1, WordPressState::$options);
 
-        $_COOKIE['alef_id_login_transaction'] = 'original-browser-original-browser-original-browser';
+        $_COOKIE['alef_id_login_transaction'] = WordPressState::$cookies['alef_id_login_transaction'][0];
         self::assertInstanceOf(AuthorizationTransaction::class, $store->consume($transaction->state));
     }
 
@@ -63,5 +63,41 @@ final class StateStoreTest extends TestCase
 
         self::assertNull($store->consume('../../invalid'));
         self::assertSame([], $this->wpdb->queries);
+    }
+
+    public function testStartingANewFlowInvalidatesThePreviousBrowserBinding(): void
+    {
+        $store = new StateStore();
+        $store->begin(['mode' => 'login']);
+        $first = $this->transaction('state-state-state-state-one');
+        $store->save($first);
+        $firstCookie = $_COOKIE['alef_id_login_transaction'];
+
+        $store->begin(['mode' => 'login']);
+        $second = $this->transaction('state-state-state-state-two');
+        $store->save($second);
+
+        $_COOKIE['alef_id_login_transaction'] = $firstCookie;
+        self::assertNull($store->consume($first->state));
+
+        $_COOKIE['alef_id_login_transaction'] = WordPressState::$cookies['alef_id_login_transaction'][0];
+        self::assertInstanceOf(AuthorizationTransaction::class, $store->consume($second->state));
+    }
+
+    public function testExpiredTransactionIsDeletedAndRejected(): void
+    {
+        $store = new StateStore();
+        $store->begin(['mode' => 'login']);
+        $transaction = new AuthorizationTransaction(
+            'state-state-state-state-state',
+            'nonce-value',
+            str_repeat('v', 43),
+            'https://wordpress.example.test/wp-admin/admin-post.php?action=alef_id_callback',
+            time() - 5,
+        );
+        $store->save($transaction);
+
+        self::assertNull($store->consume($transaction->state));
+        self::assertSame([], array_filter(array_keys(WordPressState::$options), static fn (string $key): bool => str_starts_with($key, 'alef_id_tx_')));
     }
 }

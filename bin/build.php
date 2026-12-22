@@ -62,10 +62,8 @@ try {
         runProcess(array_merge($refresh, ['update', '--lock', '--no-install', '--no-interaction', '--no-audit']), $stage, $environment);
     }
     runProcess($command, $stage, $environment);
-    if ($local) {
-        foreach (['vendor', 'tests', 'build', 'examples', '.phpunit.cache'] as $developmentPath) {
-            removeDirectory($stage . '/vendor/alef/alef-id-php/' . $developmentPath);
-        }
+    foreach (['vendor', 'tests', 'build', 'examples', '.phpunit.cache'] as $developmentPath) {
+        removeDirectory($stage . '/vendor/alef/alef-id-php/' . $developmentPath);
     }
     if (!is_readable($stage . '/vendor/autoload.php') || is_dir($stage . '/vendor/phpunit')) {
         throw new RuntimeException('Production Composer dependencies were not installed correctly.');

@@ -35,6 +35,7 @@ final class Settings
             'login_redirect' => '',
             'show_on_login' => true,
             'diagnostics_enabled' => false,
+            'display_language' => 'auto',
         ];
     }
 
@@ -52,11 +53,16 @@ final class Settings
 
         $current = $this->all();
         $output = $current;
-        $output['issuer'] = sanitize_text_field((string) ($input['issuer'] ?? $current['issuer']));
+        $issuer = sanitize_text_field((string) ($input['issuer'] ?? $current['issuer']));
+        if ($issuer !== '' && !$this->isHttpsIssuer($issuer)) {
+            add_settings_error(self::OPTION, 'issuer_invalid', Language::translate('The issuer URL must be an HTTPS URL without credentials, query, or fragment.'));
+            $issuer = $this->isHttpsIssuer((string) $current['issuer']) ? (string) $current['issuer'] : '';
+        }
+        $output['issuer'] = $issuer;
         $output['client_id'] = sanitize_text_field((string) ($input['client_id'] ?? $current['client_id']));
         $redirect = sanitize_text_field((string) ($input['redirect_uri'] ?? $current['redirect_uri']));
         if (!hash_equals($this->redirectUri(), $redirect)) {
-            add_settings_error(self::OPTION, 'redirect_mismatch', __('The redirect URI must exactly match the callback shown on this screen.', 'alef-id-login'));
+            add_settings_error(self::OPTION, 'redirect_mismatch', Language::translate('The redirect URI must exactly match the callback shown on this screen.'));
             $redirect = hash_equals($this->redirectUri(), (string) $current['redirect_uri']) ? $current['redirect_uri'] : $this->redirectUri();
         }
         $output['redirect_uri'] = $redirect;
@@ -70,13 +76,17 @@ final class Settings
         $output['registration_role'] = $role !== 'administrator' && get_role($role) !== null ? $role : 'subscriber';
         $requestedRedirect = sanitize_text_field((string) ($input['login_redirect'] ?? ''));
         $output['login_redirect'] = $requestedRedirect === '' ? '' : wp_validate_redirect($requestedRedirect, '');
+        $language = sanitize_text_field((string) ($input['display_language'] ?? $current['display_language'] ?? Language::AUTO));
+        $output['display_language'] = $language === Language::AUTO || Language::normalize($language) !== null
+            ? ($language === Language::AUTO ? Language::AUTO : (string) Language::normalize($language))
+            : Language::AUTO;
 
         $newSecret = $input['client_secret'] ?? '';
         if (is_string($newSecret) && $newSecret !== '') {
             try {
                 $output['client_secret_encrypted'] = $this->secrets->encrypt($newSecret);
             } catch (RuntimeException) {
-                add_settings_error(self::OPTION, 'secret_not_saved', __('The client secret was not saved. Configure a valid external encryption key first.', 'alef-id-login'));
+                add_settings_error(self::OPTION, 'secret_not_saved', Language::translate('The client secret was not saved. Configure a valid external encryption key first.'));
             }
         }
         unset($output['client_secret']);
@@ -94,7 +104,7 @@ final class Settings
     public function isConfigured(): bool
     {
         $settings = $this->all();
-        return $settings['issuer'] !== ''
+        return $this->isHttpsIssuer((string) $settings['issuer'])
             && $settings['client_id'] !== ''
             && hash_equals($this->redirectUri(), (string) $settings['redirect_uri'])
             && $this->clientSecret($settings) !== null;
@@ -108,6 +118,22 @@ final class Settings
     public function postLogoutRedirectUri(): string
     {
         return admin_url('admin-post.php?action=alef_id_logout_callback');
+    }
+
+    public function isHttpsIssuer(string $issuer): bool
+    {
+        if ($issuer === '' || strlen($issuer) > 2048 || preg_match('/[\x00-\x20\x7f]/', $issuer) === 1) {
+            return false;
+        }
+
+        $parts = parse_url($issuer);
+        return is_array($parts)
+            && isset($parts['scheme'], $parts['host'])
+            && strtolower((string) $parts['scheme']) === 'https'
+            && !isset($parts['user'])
+            && !isset($parts['pass'])
+            && !isset($parts['query'])
+            && !isset($parts['fragment']);
     }
 
     private function sanitizeScopes(mixed $value): array

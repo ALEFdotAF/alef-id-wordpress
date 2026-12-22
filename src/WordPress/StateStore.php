@@ -21,11 +21,15 @@ final class StateStore implements StateStoreInterface
     {
         $this->nextContext = $context;
         $this->consumedContext = [];
-        if (!$this->browserBinding()) {
-            $binding = Pkce::base64Url(random_bytes(32));
-            $this->generatedBinding = $binding;
-            $this->setCookie($binding, time() + 600);
+        $this->purgeExpired();
+        $previous = $_COOKIE[self::COOKIE] ?? null;
+        if (is_string($previous) && preg_match('/^[A-Za-z0-9._~-]{32,256}$/D', $previous) === 1) {
+            $this->purgeBrowser($previous);
         }
+        $binding = Pkce::base64Url(random_bytes(32));
+        $this->generatedBinding = $binding;
+        $this->setCookie($binding, time() + 600);
+        $_COOKIE[self::COOKIE] = $binding;
     }
 
     public function save(AuthorizationTransaction $transaction): void
@@ -62,8 +66,12 @@ final class StateStore implements StateStoreInterface
             || !is_string($record['browser_hash'])
             || !is_array($record['context'])
             || $binding === null
-            || !hash_equals($record['browser_hash'], hash('sha256', $binding))
-            || $transaction->expiresAt <= time()) {
+            || !hash_equals($record['browser_hash'], hash('sha256', $binding))) {
+            return null;
+        }
+
+        if ($transaction->expiresAt <= time()) {
+            $this->deleteOption($optionName);
             return null;
         }
 
@@ -78,6 +86,7 @@ final class StateStore implements StateStoreInterface
 
         $this->consumedContext = $record['context'];
         $this->setCookie('', time() - 3600);
+        unset($_COOKIE[self::COOKIE]);
         return $transaction;
     }
 
@@ -106,5 +115,61 @@ final class StateStore implements StateStoreInterface
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
+    }
+
+    private function deleteOption(string $optionName): void
+    {
+        global $wpdb;
+        $query = $wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name = %s", $optionName);
+        $wpdb->query($query);
+        if (function_exists('wp_cache_delete')) {
+            wp_cache_delete($optionName, 'options');
+        }
+        delete_option($optionName);
+    }
+
+    private function purgeExpired(): void
+    {
+        $this->purgeMatching(static function (array $record): bool {
+            $transaction = $record['transaction'] ?? null;
+            return !$transaction instanceof AuthorizationTransaction || $transaction->expiresAt <= time();
+        });
+    }
+
+    private function purgeBrowser(string $binding): void
+    {
+        $hash = hash('sha256', $binding);
+        $this->purgeMatching(static function (array $record) use ($hash): bool {
+            return isset($record['browser_hash']) && is_string($record['browser_hash']) && hash_equals($record['browser_hash'], $hash);
+        });
+    }
+
+    /**
+     * @param callable(array<string, mixed>): bool $match
+     */
+    private function purgeMatching(callable $match): void
+    {
+        global $wpdb;
+        if (!isset($wpdb) || !method_exists($wpdb, 'get_col')) {
+            return;
+        }
+
+        $names = $wpdb->get_col($wpdb->prepare(
+            "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+            self::PREFIX . '%',
+        ));
+        if (!is_array($names)) {
+            return;
+        }
+
+        foreach ($names as $name) {
+            if (!is_string($name) || !str_starts_with($name, self::PREFIX)) {
+                continue;
+            }
+            $record = get_option($name, null);
+            if (!is_array($record) || $match($record)) {
+                $this->deleteOption($name);
+            }
+        }
     }
 }

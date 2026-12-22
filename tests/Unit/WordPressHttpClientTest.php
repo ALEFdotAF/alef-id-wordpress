@@ -28,8 +28,39 @@ final class WordPressHttpClientTest extends TestCase
         [, $args] = WordPressState::$remoteRequests[0];
         self::assertSame(0, $args['redirection']);
         self::assertTrue($args['sslverify']);
+        self::assertTrue($args['reject_unsafe_urls']);
         self::assertSame(10, $args['timeout']);
         self::assertSame(5, $args['connect_timeout']);
+        self::assertSame('yes', $args['headers']['X-Test']);
+        self::assertSame('a=b', $args['body'] ?? null);
+    }
+
+    public function testFlattensPsr7HeaderArraysForWordPressHttp(): void
+    {
+        WordPressState::$remoteResponses[] = [
+            'response' => ['code' => 200],
+            'headers' => ['Content-Type' => 'application/json'],
+            'body' => '{}',
+        ];
+        $client = new WordPressHttpClient();
+        $client->sendRequest(new Request('POST', 'https://id.example.test/token', [
+            'Accept' => 'application/json',
+            'Authorization' => 'Basic abc',
+            'Content-Type' => 'application/x-www-form-urlencoded',
+        ], 'grant_type=authorization_code'));
+
+        [, $args] = WordPressState::$remoteRequests[0];
+        self::assertSame('application/json', $args['headers']['Accept']);
+        self::assertSame('Basic abc', $args['headers']['Authorization']);
+        self::assertSame('application/x-www-form-urlencoded', $args['headers']['Content-Type']);
+        self::assertIsString($args['headers']['Authorization']);
+    }
+
+    public function testRejectsNonHttpsProviderUrls(): void
+    {
+        $client = new WordPressHttpClient();
+        $this->expectException(RuntimeException::class);
+        $client->sendRequest(new Request('GET', 'http://id.example.test/jwks'));
     }
 
     public function testTraversableWordPressHeadersAreNormalized(): void

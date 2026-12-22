@@ -1,0 +1,201 @@
+# Copyright (c) 2026 ALEF contributors
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: ALEF ID Login 0.1.0\n"
+"Report-Msgid-Bugs-To: https://alef.af/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ps\n"
+"X-Domain: alef-id-login\n"
+
+msgid "ALEF ID Login is inactive because its Composer dependencies are missing. Install the release ZIP or run Composer before activation."
+msgstr "د ALEF ID ننوتل غیر فعال دي ځکه چې د Composer انحصارونه نشته. د خپرونې ZIP نصب کړئ یا له فعالولو مخکې Composer وچلوئ."
+
+msgid "ALEF ID Login"
+msgstr "د ALEF ID ننوتل"
+
+msgid "You need the manage_options capability to manage ALEF ID Login."
+msgstr "د ALEF ID ننوتلو د مدیریت لپاره manage_options صلاحیت ته اړتیا لرئ."
+
+msgid "Issuer URL"
+msgstr "د صادرونکي پته"
+
+msgid "Client ID"
+msgstr "د پیرودونکي پېژند"
+
+msgid "Exact redirect URI"
+msgstr "کره د راستنېدو پته"
+
+msgid "Client secret"
+msgstr "د پیرودونکي محرم"
+
+msgid "Leave blank to keep the existing encrypted secret. Requires ALEF_ID_LOGIN_ENCRYPTION_KEY in wp-config.php or the server environment."
+msgstr "د اوسني کوډ شوي محرم د ساتلو لپاره تش پرېږدئ. په wp-config.php یا د سرور چاپېریال کې ALEF_ID_LOGIN_ENCRYPTION_KEY ته اړتیا ده."
+
+msgid "Requested scopes"
+msgstr "غوښتل شوي حدود"
+
+msgid "Automatic registration"
+msgstr "اتوماتیک نوم لیکنه"
+
+msgid "Create a new WordPress account only for a new issuer/subject with a verified, unused email."
+msgstr "نوی ورډپریس حساب یوازې د نوي صادرونکي/موضوع لپاره جوړ کړئ چې تایید شوی او نا کارول شوی بریښنالیک ولري."
+
+msgid "Registration role"
+msgstr "د نوم لیکنې رول"
+
+msgid "Administrator is never accepted for automatic registration."
+msgstr "د اتوماتیک نوم لیکنې لپاره مدیر هیڅکله نه منل کېږي."
+
+msgid "Profile synchronization"
+msgstr "د پروفایل همغږي"
+
+msgid "Synchronize only claims approved by the granted profile and email scopes."
+msgstr "یوازې هغه ادعاوې همغږې کړئ چې د ورکړل شوي پروفایل او بریښنالیک حدودو له مخې تصویب شوې وي."
+
+msgid "Provider logout"
+msgstr "د چمتو کوونکي وتل"
+
+msgid "Use RP-initiated logout with a one-time state and the exact local post-logout callback."
+msgstr "د یو ځل حالت او کره محلي وتلو وروسته بیرته راستنېدو سره د RP پیل شوي وتل وکاروئ."
+
+msgid "Optional login redirect"
+msgstr "اختیاري د ننوتلو راستنېدنه"
+
+msgid "WordPress login form"
+msgstr "د ورډپریس ننوتلو فورمه"
+
+msgid "Show Continue with ALEF on the standard WordPress login form."
+msgstr "په معیاري ورډپریس ننوتلو فورمه کې «د ALEF سره دوام ورکړئ» وښایاست."
+
+msgid "Redacted diagnostics"
+msgstr "پټ شوي تشخیصات"
+
+msgid "Store only the latest 20 event names and timestamps. Never store codes, tokens, secrets, email addresses, or IP addresses."
+msgstr "یوازې وروستي ۲۰ د پېښو نومونه او وختونه وساتئ. کوډونه، توکنونه، محرمونه، بریښنالیکونه یا IP پتې مه ساتئ."
+
+msgid "Save ALEF ID settings"
+msgstr "د ALEF ID امستنې خوندي کړئ"
+
+msgid "Redacted status"
+msgstr "پټ شوی حالت"
+
+msgid "Recent redacted events"
+msgstr "وروستۍ پټې شوې پېښې"
+
+msgid "Clear diagnostics"
+msgstr "تشخیصات پاک کړئ"
+
+msgid "You need the manage_options capability to clear diagnostics."
+msgstr "د تشخیصاتو پاکولو لپاره manage_options صلاحیت ته اړتیا لرئ."
+
+msgid "Sign in and explicitly confirm the ALEF ID account link."
+msgstr "ننوزئ او د ALEF ID حساب تړاو په ښکاره تایید کړئ."
+
+msgid "WordPress re-authentication failed. The account was not linked."
+msgstr "د ورډپریس بیا تصدیق ناکام شو. حساب ونه تړل شو."
+
+msgid "ALEF ID authentication could not be completed. Verify account state before retrying."
+msgstr "د ALEF ID تصدیق بشپړ نه شو. له بیا هڅې مخکې د حساب حالت وګورئ."
+
+msgid "The ALEF ID logout response is invalid or has expired."
+msgstr "د ALEF ID وتلو ځواب ناسم دی یا پای ته رسېدلی."
+
+msgid "ALEF ID sign-in is unavailable. Check the external encryption key and plugin settings."
+msgstr "د ALEF ID ننوتل نشته. بهرنۍ کوډګري کیلي او د افزونې امستنې وګورئ."
+
+msgid "ALEF ID sign-in could not be started. Please try again later."
+msgstr "د ALEF ID ننوتل پیل نه شول. مهرباني وکړئ وروسته بیا هڅه وکړئ."
+
+msgid "ALEF ID authentication failed"
+msgstr "د ALEF ID تصدیق ناکام شو"
+
+msgid "Continue with ALEF"
+msgstr "د ALEF سره دوام ورکړئ"
+
+msgid "Current WordPress password"
+msgstr "اوسنی ورډپریس پټنوم"
+
+msgid "I explicitly approve linking my ALEF ID to this WordPress account."
+msgstr "زه په ښکاره تصویبوم چې خپل ALEF ID له دې ورډپریس حساب سره وتړم."
+
+msgid "Link ALEF ID"
+msgstr "ALEF ID وتړئ"
+
+msgid "Log out with ALEF ID"
+msgstr "د ALEF ID سره ووځئ"
+
+msgid "Continue as %s"
+msgstr "د %s په توګه دوام ورکړئ"
+
+msgid "ALEF ID"
+msgstr "ALEF ID"
+
+msgid "Signed in with ALEF ID"
+msgstr "د ALEF ID سره ننوتلی"
+
+msgid "ALEF ID profile"
+msgstr "د ALEF ID پروفایل"
+
+msgid "The redirect URI must exactly match the callback shown on this screen."
+msgstr "د راستنېدو پته باید له هغه بیرته راستنېدو سره سمه وي چې په دې پرده ښودل شوې."
+
+msgid "The client secret was not saved. Configure a valid external encryption key first."
+msgstr "د پیرودونکي محرم ونه ساتل شو. لومړی یوه سمه بهرنۍ کوډګري کیلي تنظیم کړئ."
+
+msgid "The issuer URL must be an HTTPS URL without credentials, query, or fragment."
+msgstr "د صادرونکي پته باید HTTPS وي او اسناد، پوښتنه یا ټوټه ونه لري."
+
+msgid "Button label"
+msgstr "د تڼۍ نښه"
+
+msgid "Optional local login redirect"
+msgstr "اختیاري محلي د ننوتلو راستنېدنه"
+
+msgid "External URLs are rejected."
+msgstr "بهرنۍ پتې ردېږي."
+
+msgid "Yes"
+msgstr "هو"
+
+msgid "No"
+msgstr "نه"
+
+msgid "Display language"
+msgstr "د ښودنې ژبه"
+
+msgid "Use the site language when it is English, Pashto, Dari, Russian, or Simplified Chinese. Otherwise English is shown. Users can still choose a language."
+msgstr "کله چې د سایټ ژبه انګلیسي، پښتو، دري، روسي یا ساده چینايي وي هماغه وکاروئ. که نه وي انګلیسي ښودل کېږي. کاروونکي لا هم ژبه ټاکلی شي."
+
+msgid "Site language or English"
+msgstr "د سایټ ژبه یا انګلیسي"
+
+msgid "Language"
+msgstr "ژبه"
+
+msgid "PHP version"
+msgstr "د PHP نسخه"
+
+msgid "WordPress version"
+msgstr "د ورډپریس نسخه"
+
+msgid "SDK version"
+msgstr "د SDK نسخه"
+
+msgid "External key configured"
+msgstr "بهرنۍ کیلي تنظیم شوې"
+
+msgid "Client secret present"
+msgstr "د پیرودونکي محرم شته"
+
+msgid "Client secret decryptable"
+msgstr "د پیرودونکي محرم پرانیستل کېدای شي"
+
+msgid "Redirect URI exact"
+msgstr "د راستنېدو پته کره ده"
+
+msgid "HTTPS callback"
+msgstr "HTTPS بیرته راستنېدنه"
+
